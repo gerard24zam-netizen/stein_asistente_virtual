@@ -1159,7 +1159,7 @@ def procesar_webhook_asincrono(data):
                     enviar_mensaje(telefono_cliente, "text", contenido=resp_doc)
                     return
             
-            if any(k in texto for k in ["si, confirmar", "confirmar", "si","sí", "si, confirmo", "confirmo", "confirmado", "ok", "ahi nos vemos", "esta bien", "claro que sí", "claro"]):
+            if any(k in texto for k in ["si, confirmar", "confirmar", "si","sí", "si, confirmo", "confirmo", "confirmado", "ok", "ahi nos vemos", "esta bien", "claro que sí", "claro", "estaré", "ahí estaré", "puntual", "ahi"]):
                 # --- SUSTITUIMOS SOLO LA BÚSQUEDA CIEGA POR DESAMBIGUACIÓN INTELIGENTE ---
                 zona_mexico = pytz.timezone('America/Mexico_City')
                 ahora = datetime.now(zona_mexico)
@@ -1253,7 +1253,7 @@ def procesar_webhook_asincrono(data):
               
             # ----------------------------------------------------------------------------------
             
-            elif any(k in texto for k in ["no", "reagendar", "cancelar", "no, cancelar", "cambiar", "no, cancelar", "sali", "salí", "salir", "mañana", "mal", "otro día"]):
+            elif any(k in texto for k in ["no", "reagendar", "cancelar", "no, cancelar", "cambiar", "no, cancelar", "sali", "salí", "salir", "mañana", "mal", "otro día", "no puedo"]):
                 # --- SUSTITUIMOS SOLO LA BÚSQUEDA CIEGA POR DESAMBIGUACIÓN INTELIGENTE ---
                 zona_mexico = pytz.timezone('America/Mexico_City')
                 ahora = datetime.now(zona_mexico)
