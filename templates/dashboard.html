@@ -234,6 +234,25 @@
             </div>
         </div>
 
+        <!-- Aquí va el desplegable -->
+        <div class="mt-3">
+            <details class="border rounded-3 p-3 bg-light">
+                <summary class="fw-bold text-primary" style="cursor: pointer;">
+                    💬 ¿Prefieres hacerlo por WhatsApp? Ver comandos rápidos
+                </summary>
+
+                <div class="small text-muted mt-2">
+                    <p class="mb-2">Si lo prefieres, puedes mandarle un mensaje directo a tu asistente por WhatsApp usando cualquiera de estas frases:</p>
+                    <ul class="mb-0 ps-3">
+                        <li class="mb-1"><strong>Iniciar tu día:</strong> escribe <code>empecemos</code></li>
+                        <li class="mb-1"><strong>Tomarte el día de hoy:</strong> escribe <code>hoy no trabajo</code> o <code>descanso</code></li>
+                        <li class="mb-1"><strong>Vacaciones o pausa por varios días:</strong> escribe <code>descanso hasta el dd/mm/aaaa</code> (por ejemplo: <em>"descanso hasta el 15/12/2026"</em> o <em>"descanso hasta el lunes"</em>)</li>
+                        <li class="mb-0"><strong>Trabajar un día extra en fin de semana:</strong> escribe <code>trabajo este sabado</code>, <code>trabajo este domingo</code> o <code>trabajo el fin de semana</code></li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+
         <div class="mt-4 d-flex align-items-center gap-3">
             <button type="button" class="btn btn-primary rounded-pill px-4 py-2 fw-bold shadow-sm" id="btn-guardar-agenda">
                 💾 Guardar Días y Pausa
@@ -241,7 +260,6 @@
             <span id="estado-guardado" class="small fw-semibold"></span>
         </div>
     </div>
-
     <!-- Módulo de Encuestas -->
     <div class="card shadow-sm border-0 rounded-4 p-4 bg-white">
         <h4 class="fw-bold mb-2">Módulo de Encuestas</h4>
