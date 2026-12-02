@@ -1079,6 +1079,58 @@ def procesar_desde_supabase():
 
     return jsonify({"status": "ok", "enviados": total_enviados}), 200
 
+@app.route('/api/doctor/preferencias-agenda', methods=['POST'])
+def guardar_preferencias_agenda():
+    try:
+        payload = request.get_json(silent=True) or {}
+        dias_raw = payload.get("dias_trabajo", "")
+        pausa_hasta = payload.get("pausa_hasta")
+        frase_pausa = payload.get("frase_pausa")
+
+        user_id = session.get("user_id") or payload.get("doctor_id")
+        usuario_web = session.get("usuario_web") or payload.get("usuario_web")
+
+        if not user_id and not usuario_web:
+            return jsonify({"error": "Sesión no iniciada o identificador de doctor no encontrado"}), 401
+
+        dias_validos = ["Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado", "Domingo"]
+        if isinstance(dias_raw, list):
+            lista_dias = [d.strip() for d in dias_raw if d.strip() in dias_validos]
+        else:
+            lista_dias = [d.strip() for d in str(dias_raw).split(",") if d.strip() in dias_validos]
+
+        if not lista_dias:
+            lista_dias = ["Lunes", "Martes", "Miercoles", "Jueves", "Viernes"]
+
+        dias_str = ",".join(lista_dias)
+        pausa_limpia = str(pausa_hasta).strip() if pausa_hasta and str(pausa_hasta).strip() else None
+        frase_limpia = frase_pausa.strip() if isinstance(frase_pausa, str) and frase_pausa.strip() else None
+
+        datos_update = {
+            "dias_trabajo": dias_str,
+            "pausa_hasta": pausa_limpia,
+            "frase_pausa": frase_limpia
+        }
+
+        if user_id:
+            supabase.table("Doctores").update(datos_update).eq("id", user_id).execute()
+        else:
+            res_doc = supabase.table("Doctores").select("id").eq("email", usuario_web).execute()
+            if res_doc.data and res_doc.data[0].get("id"):
+                supabase.table("Doctores").update(datos_update).eq("id", res_doc.data[0]["id"]).execute()
+            else:
+                supabase.table("Doctores").update(datos_update).eq("usuario", usuario_web).execute()
+
+        return jsonify({
+            "ok": True,
+            "dias_trabajo": dias_str,
+            "pausa_hasta": pausa_limpia,
+            "frase_pausa": frase_limpia
+        })
+    except Exception as e:
+        log(f"Error guardando preferencias de agenda desde dashboard: {e}")
+        return jsonify({"error": "No se pudieron guardar las preferencias"}), 500
+
 @app.route('/ejecutar-encuesta-nocturna', methods=['POST'])
 def ejecutar_encuesta_nocturna():
     if not supabase:
@@ -1369,7 +1421,8 @@ def procesar_webhook_asincrono(data):
                         }).eq("calendar_id", doc_cal_id).execute()
                     except Exception as e:
                         log(f"Error actualizando pausa en Supabase: {e}")
-
+                    
+                    frase_pausa_custom = doc_encontrado.get("frase_pausa")
                     if fecha_pausa_fin > fecha_hoy:
                         resp_doc = f"Entendido Dr. {doc_nombre}, he pausado las notificaciones desde hoy hasta el {fecha_pausa_str}. Disfrute sus vacaciones o descanso. *Stein tu Asistente Virtual*"
                     else:
