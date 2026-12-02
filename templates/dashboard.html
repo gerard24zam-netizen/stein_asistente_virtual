@@ -180,7 +180,7 @@
         </div>
     </div>
 
-    <!-- Módulo de Jornada, Días Hábiles y Pausas -->
+<!-- Módulo de Jornada, Días Hábiles y Pausas -->
     <div class="card shadow-sm border-0 rounded-4 p-4 bg-white mb-4">
         <h4 class="fw-bold mb-1">Días Hábiles y Pausas de Agenda</h4>
         <p class="text-muted small mb-4">Por defecto el asistente trabaja de lunes a viernes. Selecciona los días hábiles que atiendes (por ejemplo, miércoles a domingo o jueves a domingo); en días inhábiles no te molestará. También puedes configurar pausas o descansos aquí o por WhatsApp.</p>
@@ -222,7 +222,7 @@
         <hr class="my-4">
 
         <div class="row g-3">
-            <div class="col-md-5">
+            <div class="col-md-6">
                 <label for="pausa_hasta" class="form-label fw-bold">Pausar notificaciones hasta (inclusive)</label>
                 <div class="d-flex gap-2">
                     <input type="date" class="form-control" id="pausa_hasta" name="pausa_hasta">
@@ -231,19 +231,6 @@
                     </button>
                 </div>
                 <small class="text-muted">Déjalo vacío o presiona "Quitar pausa" para reanudar.</small>
-            </div>
-
-            <div class="col-md-7">
-                <label for="frase_pausa" class="form-label fw-bold">Frase para pausa, descanso o vacaciones</label>
-                <textarea
-                    class="form-control"
-                    id="frase_pausa"
-                    name="frase_pausa"
-                    rows="2"
-                    maxlength="240"
-                    placeholder="Ej. Hoy me tomo un respiro para recargar energía; retomaré atención en mi siguiente día hábil."
-                ></textarea>
-                <small class="text-muted">Opcional: se usa en tus avisos de descanso/pausa si la configuras.</small>
             </div>
         </div>
 
