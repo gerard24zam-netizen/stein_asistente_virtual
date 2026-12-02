@@ -32,6 +32,205 @@ SUPABASE_KEY = os.environ.get("SUPABASE_KEY")
 supabase = create_client(SUPABASE_URL, SUPABASE_KEY) if SUPABASE_URL and SUPABASE_KEY else None
 resend.api_key = os.environ.get("RESEND_API_KEY")
 
+FRASES_PROFESIONALES = [
+    "La constancia en los procesos construye resultados que la improvisación no sostiene.",
+    "Ordenar tu agenda hoy protege la calidad de tu práctica mañana.",
+    "Crecer con estructura te permite avanzar sin quemarte en el camino.",
+    "Las buenas decisiones diarias pesan más que los golpes de suerte.",
+    "Liderar tu propio proyecto empieza por cuidar tu foco y tu energía.",
+    "La claridad en tus prioridades ahorra horas de desgaste innecesario.",
+    "Cada sistema que automatizas hoy te devuelve tiempo real mañana.",
+    "La disciplina silenciosa sostiene lo que el entusiasmo inicial empieza.",
+    "Escuchar al mercado y a quienes confían en ti afina tu brújula.",
+    "Un negocio sano no corre a ciegas; mide, ajusta y avanza.",
+    "Tu criterio profesional es tu activo más valioso: protégelo con descanso.",
+    "Resolver lo importante antes que lo urgente cambia el ritmo del día.",
+    "La reputación se construye en los detalles cuando nadie está mirando.",
+    "Delegar lo repetitivo libera tu mente para lo estratégico.",
+    "Cada obstáculo bien resuelto eleva el piso de tu operación.",
+    "La paciencia estratégica vale más que la reacción impulsiva.",
+    "Definir límites claros también es una forma de liderazgo.",
+    "El orden operativo da calma para tomar mejores decisiones.",
+    "No necesitas hacerlo todo hoy; necesitas avanzar con intención hoy.",
+    "La mejora continua, aunque sea pequeña, se acumula a tu favor.",
+    "Cuidar tu salud mental y física sostiene toda tu estructura.",
+    "Los buenos hábitos de seguimiento convierten intenciones en resultados.",
+    "La simplicidad bien ejecutada supera a la complejidad a medias.",
+    "Revisar el rumbo a tiempo evita recorrer kilómetros en falso.",
+    "La confianza se gana cumpliendo lo que se promete, sin adornos.",
+    "Un buen cierre de jornada prepara un mejor inicio mañana.",
+    "El crecimiento sostenible respeta los tiempos reales del proceso.",
+    "Pensar a largo plazo te ayuda a no engancharte con el ruido del día.",
+    "Cada conversación honesta fortalece la base de lo que construyes.",
+    "La precisión en los pequeños pasos evita grandes correcciones.",
+    "Tener un método claro reduce la fricción de cada día laboral.",
+    "La madurez profesional se nota en cómo respondes bajo presión.",
+    "Construir algo propio exige firmeza en el criterio y flexibilidad en el cómo.",
+    "El enfoque en una sola cosa a la vez multiplica tu avance.",
+    "Lo que hoy parece un ajuste menor mañana será un pilar firme.",
+    "Respetar tus tiempos de pausa mantiene afilado tu juicio.",
+    "Una estructura sólida permite crecer sin perder la esencia.",
+    "La coherencia entre lo que dices y lo que haces genera autoridad.",
+    "Cada día de trabajo es una oportunidad para pulir tu oficio.",
+    "La visión da dirección; la ejecución diaria da realidad.",
+    "No subestimes el poder de hacer bien lo básico todos los días.",
+    "Mantener la calma en medio del movimiento es ventaja competitiva.",
+    "La claridad financiera y operativa da libertad de decisión.",
+    "Aprender de cada tropiezo convierte errores en experiencia útil.",
+    "Tu ritmo de avance importa más que compararte con otros.",
+    "La organización previa convierte días pesados en jornadas manejables.",
+    "El compromiso con la calidad se nota desde el primer contacto.",
+    "Soltar lo que no aporta foco abre espacio a lo que sí importa.",
+    "La constancia convierte una buena idea en una práctica sólida.",
+    "Cada decisión tomada con calma ahorra energía futura.",
+    "Un equipo o sistema bien alineado multiplica tu capacidad real.",
+    "La sobriedad y la firmeza suelen sostener más que las promesas vacías.",
+    "Hoy es buen día para afinar un proceso que te quite peso.",
+    "La constancia diaria vence a la intensidad esporádica.",
+    "Tener metas claras facilita decir no a lo que distrae.",
+    "El respeto por el tiempo propio enseña a valorar el tiempo de todos.",
+    "Construir a pulso enseña a cuidar cada paso del camino.",
+    "La atención al detalle distingue una práctica común de una excelente.",
+    "Cada jornada cerrada con orden es un paso más en tu trayectoria.",
+    "La adaptabilidad permite seguir avanzando cuando cambian las reglas.",
+    "Un buen criterio vale más que correr sin dirección.",
+    "La constancia es el puente entre lo que planeas y lo que logras.",
+    "Cuidar los fundamentos evita grietas cuando el volumen crece.",
+    "La serenidad al decidir es fruto de la preparación.",
+    "Cada día aporta una lección si sabes observarla sin prisa.",
+    "La eficiencia real consiste en hacer lo necesario sin desperdiciar energía.",
+    "Sostener el rumbo en días grises define a quien construye en serio.",
+    "El valor de tu trabajo se refleja en el orden con que lo entregas.",
+    "Dar espacio al análisis evita apagar fuegos todo el día.",
+    "La constancia paciente es una de las fuerzas más firmes que existen.",
+    "Un paso firme hoy pesa más que diez impulsos sin rumbo.",
+    "La claridad en las reglas del juego facilita la cooperación.",
+    "Cada ajuste inteligente hace más ligero el funcionamiento diario.",
+    "El liderazgo empieza por gobernarte a ti mismo con honestidad.",
+    "La perseverancia tranquila construye trayectorias que perduran.",
+    "Cuidar la experiencia de quien llega a ti es invertir en permanencia.",
+    "La humildad para aprender mantiene vigente tu práctica.",
+    "Un sistema claro permite que el trabajo fluya sin depender del azar.",
+    "La firmeza en lo esencial te da libertad en lo secundario.",
+    "Cada jornada es un lienzo limpio para actuar con mayor criterio.",
+    "La constancia sin estridencias es marca de oficio maduro.",
+    "Evaluar qué funciona y qué no es parte natural de crecer.",
+    "El enfoque sostenido transforma tareas sueltas en proyectos reales.",
+    "La integridad en el hacer sostiene la confianza a largo plazo.",
+    "Pequeñas mejoras sostenidas cambian el panorama en pocos meses.",
+    "La calma operativa ayuda a ver soluciones donde otros ven bloqueos.",
+    "Cada día bien aprovechado suma solidez a tu proyecto.",
+    "La constancia convierte el esfuerzo cotidiano en resultado tangible.",
+    "Tener criterio propio te protege de modas pasajeras.",
+    "La disciplina es la forma más práctica de cuidar tus metas.",
+    "Avanzar con paso firme es mejor que detenerse por buscar perfección.",
+    "La claridad de propósito ordena hasta los días más ocupados.",
+    "Cada proceso bien documentado es tranquilidad para el futuro.",
+    "La constancia hace que lo difícil se vuelva familiar con el tiempo.",
+    "Actuar con medida y constancia sostiene el crecimiento real.",
+    "Un buen diagnóstico siempre precede a una buena decisión.",
+    "La constancia diaria es el combustible quieto de todo avance.",
+    "Cuidar el ritmo de trabajo evita el desgaste acumulado.",
+    "Cada día de práctica suma oficio y perspectiva.",
+    "Seguimos construyendo con paso firme y mente clara."
+]
+
+FRASES_PACIENTES = [
+    "No hay camino demasiado largo cuando se avanza a tu propio ritmo.",
+    "Un paso a la vez también es avanzar.",
+    "Cuidar de ti es una de las decisiones más valiosas del día.",
+    "Darte este espacio hoy es una forma concreta de cuidarte.",
+    "Cada día trae una oportunidad nueva para avanzar con calma.",
+    "Escucharte a tiempo es un acto de cuidado.",
+    "No tienes que resolverlo todo hoy; basta con dar el siguiente paso.",
+    "La calma también se entrena y se construye día a día.",
+    "Cuidar tu bienestar hoy es sembrar tranquilidad para mañana.",
+    "Avanzar despacio sigue siendo avanzar.",
+    "Tu bienestar merece atención, paciencia y constancia.",
+    "Respirar hondo y ordenar lo que sientes ya es un buen comienzo.",
+    "Cada proceso tiene su propio tiempo; respeta el tuyo.",
+    "Pedir o sostener un espacio para ti es una señal de fortaleza.",
+    "Hoy es un buen día para tratarte con mayor amabilidad.",
+    "Pequeños cambios sostenidos construyen cambios duraderos.",
+    "Darle lugar a lo que importa trae mayor claridad.",
+    "No se trata de hacerlo perfecto, sino de seguir cuidándote.",
+    "Un respiro a tiempo ayuda a mirar las cosas con más calma.",
+    "Tu historia sigue escribiéndose con cada decisión que tomas hoy.",
+    "Cuidarte hoy también es cuidar a quienes te rodean.",
+    "Cada jornada ofrece una nueva posibilidad de equilibrio.",
+    "La constancia sencilla pesa más que la exigencia excesiva.",
+    "Ir con calma permite escuchar mejor lo que necesitas.",
+    "Hoy vale la pena detenerse un momento y reconocerte el avance.",
+    "El bienestar se construye con pasos reales y cotidianos.",
+    "No estás solo en el proceso de cuidar de ti.",
+    "La claridad llega poco a poco cuando te das espacio.",
+    "Cada día es una nueva página para actuar con mayor serenidad.",
+    "Cuidar tu mente y tu descanso es parte esencial de tu salud.",
+    "A veces avanzar es simplemente sostener lo que ya has logrado.",
+    "Darte este tiempo hoy habla de tu compromiso contigo.",
+    "La paciencia contigo mismo abre puertas que la prisa cierra.",
+    "Hoy es buen momento para soltar cargas innecesarias.",
+    "Cada paso consciente suma bienestar a tu día.",
+    "La serenidad no es ausencia de retos, sino mejor forma de afrontarlos.",
+    "Regalarte este espacio hoy es una inversión en tu tranquilidad.",
+    "Todo avance, por pequeño que parezca, cuenta.",
+    "Escuchar tus límites es cuidar tu equilibrio.",
+    "Hoy puedes elegir avanzar con un poco más de calma.",
+    "El cuidado propio constante transforma la vida diaria.",
+    "Cada día brinda una nueva oportunidad para reconectar contigo.",
+    "La confianza se fortalece cuando cumples contigo mismo.",
+    "Avanzar con paso firme y sereno hace el camino más llevadero.",
+    "Hoy es un buen día para cuidar lo que te hace bien.",
+    "La tranquilidad también se cultiva en los pequeños hábitos.",
+    "No apresures un proceso que está madurando a su tiempo.",
+    "Darte atención hoy es honrar tu bienestar.",
+    "Cada jornada es un nuevo comienzo posible.",
+    "Cuidarte sin culpa es un aprendizaje valioso.",
+    "Un poco más de calma hoy puede cambiar el tono de tu semana.",
+    "Sigue adelante con confianza y a tu propio paso.",
+    "El bienestar cotidiano nace de decisiones sencillas.",
+    "Hoy es buen día para escuchar lo que tu cuerpo y tu mente piden.",
+    "Cada paso que das hacia tu bienestar tiene valor.",
+    "La calma interior se fortalece con constancia.",
+    "Date permiso de avanzar sin exigirte de más.",
+    "Hoy es un buen día para cuidar tu paz mental.",
+    "Lo importante es seguir caminando con dirección y calma.",
+    "Cuidar de ti hoy es un regalo para tu presente.",
+    "Cada día trae nuevas fuerzas si sabes darles espacio.",
+    "La constancia amable sostiene mejor que la presión.",
+    "Hoy es una buena oportunidad para elegir bienestar.",
+    "Avanzar poco a poco también construye seguridad.",
+    "Tu bienestar es una prioridad que vale la pena sostener.",
+    "Cada día ofrece un nuevo margen para mejorar con calma.",
+    "Cuidarte hoy es darle lugar a lo que realmente importa.",
+    "La paz mental se construye paso a paso.",
+    "Hoy es buen momento para avanzar con serenidad.",
+    "Cada jornada trae algo valioso si la miras con calma.",
+    "Cuidar tu equilibrio diario es cuidar tu futuro.",
+    "Sigue avanzando; cada paso cuenta en tu proceso.",
+    "Hoy es un buen día para darte un respiro consciente.",
+    "La claridad se abre camino cuando bajas el ritmo.",
+    "Cuidar de ti es siempre un buen punto de partida.",
+    "Hoy es un buen día para avanzar con confianza y calma.",
+    "Cada día es una oportunidad para cuidarte mejor.",
+    "La serenidad diaria se construye con pequeños gestos.",
+    "Hoy vale la pena avanzar con un paso firme y tranquilo.",
+    "Gracias por darte este espacio para cuidar de ti."
+]
+
+
+def obtener_frase_paciente_hoy() -> str:
+    zona_mexico = pytz.timezone('America/Mexico_City')
+    dia_del_anio = datetime.now(zona_mexico).timetuple().tm_yday
+    return FRASES_PACIENTES[dia_del_anio % len(FRASES_PACIENTES)]
+
+
+def obtener_frase_profesional(indice_actual: int) -> tuple[str, int]:
+    idx = (indice_actual or 0) % len(FRASES_PROFESIONALES)
+    frase = FRASES_PROFESIONALES[idx]
+    siguiente_idx = (idx + 1) % len(FRASES_PROFESIONALES)
+    return frase, siguiente_idx
+
 # Permitir HTTP local para pruebas si es necesario (quitar en producción estricta con HTTPS)
 # os.environ['OAUTHLIB_INSECURE_TRANSPORT'] = '1'
 
@@ -1055,8 +1254,28 @@ def procesar_webhook_asincrono(data):
                 doc_nombre = doc_encontrado.get("name") or doc_encontrado.get("nombre") or "Doctor"
                 doc_cal_id = doc_encontrado.get("calendar_id")
 
-                if any(k in texto for k in ["empecemos"]):
-                    resp_doc = '¡Perfecto! es un buen momento para empezar el día, "Stein tu Asistente Virtual" *activado*. \n *El equipo de Stein te desea felices fiestas Decembrinas🎄*'
+               if any(k in texto for k in ["empecemos"]):
+                    zona_mexico = pytz.timezone('America/Mexico_City')
+                    ahora = datetime.now(zona_mexico)
+
+                    indice_actual = doc_encontrado.get("indice_frase_doc") or 0
+                    frase_pro, siguiente_indice = obtener_frase_profesional(indice_actual)
+                    frase_pac = obtener_frase_paciente_hoy()
+
+                    try:
+                        supabase.table("Doctores").update({
+                            "frase_del_dia": frase_pac,
+                            "indice_frase_doc": siguiente_indice,
+                            "jornada_fecha": str(ahora.date())
+                        }).eq("calendar_id", doc_cal_id).execute()
+                    except Exception as e:
+                        log(f"Error actualizando frases de jornada en Supabase: {e}")
+
+                    resp_doc = (
+                        '¡Perfecto! es un buen momento para empezar el día, "Stein tu Asistente Virtual" *activado*.\n'
+                        f"*{frase_pro}*\n"
+                        '*El equipo de Stein te desea felices fiestas Decembrinas🎄*'
+                    )
                     enviar_mensaje(telefono_cliente, "text", contenido=resp_doc)
                     return
 
@@ -1244,7 +1463,19 @@ def procesar_webhook_asincrono(data):
                     except Exception as e:
                         log(f"Error al registrar recordatorio activo: {e}")
 
-                    respuesta_texto = f"*¡Perfecto!* Se ha confirmado tu cita de hoy con {doc_nombre}. Dudas o aclaraciones, comunícate aquí: {wa_link}.\n*Te deseamos felices fiestas Decembrinas 🎄*\n *¡Que tenga un excelente día!*"
+                    frase_confirmacion = obtener_frase_paciente_hoy()
+                    try:
+                        res_doc_frase = supabase.table("Doctores").select("frase_del_dia").eq("calendar_id", doc_cal_id).execute()
+                        if res_doc_frase.data and res_doc_frase.data[0].get("frase_del_dia"):
+                            frase_confirmacion = res_doc_frase.data[0].get("frase_del_dia")
+                    except Exception as e:
+                        log(f"Error consultando frase_del_dia en Supabase: {e}")
+
+                    respuesta_texto = (
+                        f"*¡Perfecto!* Se ha confirmado tu cita de hoy con {doc_nombre}. Dudas o aclaraciones, comunícate aquí: {wa_link}.\n"
+                        f"*{frase_confirmacion}*\n"
+                        f"*¡Que tenga un excelente día!*"
+                    )
                     enviar_mensaje(telefono_cliente, "text", contenido=respuesta_texto)
                     
                     tel_doc = "".join(filter(str.isdigit, str(wa_link)))
