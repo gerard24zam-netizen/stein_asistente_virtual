@@ -1085,7 +1085,6 @@ def guardar_preferencias_agenda():
         payload = request.get_json(silent=True) or {}
         dias_raw = payload.get("dias_trabajo", "")
         pausa_hasta = payload.get("pausa_hasta")
-        frase_pausa = payload.get("frase_pausa")
 
         user_id = session.get("user_id") or payload.get("doctor_id")
         usuario_web = session.get("usuario_web") or payload.get("usuario_web")
@@ -1104,12 +1103,10 @@ def guardar_preferencias_agenda():
 
         dias_str = ",".join(lista_dias)
         pausa_limpia = str(pausa_hasta).strip() if pausa_hasta and str(pausa_hasta).strip() else None
-        frase_limpia = frase_pausa.strip() if isinstance(frase_pausa, str) and frase_pausa.strip() else None
 
         datos_update = {
             "dias_trabajo": dias_str,
-            "pausa_hasta": pausa_limpia,
-            "frase_pausa": frase_limpia
+            "pausa_hasta": pausa_limpia
         }
 
         if user_id:
@@ -1124,13 +1121,12 @@ def guardar_preferencias_agenda():
         return jsonify({
             "ok": True,
             "dias_trabajo": dias_str,
-            "pausa_hasta": pausa_limpia,
-            "frase_pausa": frase_limpia
+            "pausa_hasta": pausa_limpia
         })
     except Exception as e:
         log(f"Error guardando preferencias de agenda desde dashboard: {e}")
         return jsonify({"error": "No se pudieron guardar las preferencias"}), 500
-
+        
 @app.route('/ejecutar-encuesta-nocturna', methods=['POST'])
 def ejecutar_encuesta_nocturna():
     if not supabase:
