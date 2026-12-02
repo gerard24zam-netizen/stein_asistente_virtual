@@ -1254,7 +1254,7 @@ def procesar_webhook_asincrono(data):
                 doc_nombre = doc_encontrado.get("name") or doc_encontrado.get("nombre") or "Doctor"
                 doc_cal_id = doc_encontrado.get("calendar_id")
 
-               if any(k in texto for k in ["empecemos"]):
+                if any(k in texto for k in ["empecemos"]):
                     zona_mexico = pytz.timezone('America/Mexico_City')
                     ahora = datetime.now(zona_mexico)
 
