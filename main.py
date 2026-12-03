@@ -641,6 +641,10 @@ def login():
             
     return render_template('login.html', error=error)
 
+@app.route('/privacidad', methods=['GET'])
+def politica_privacidad():
+    return render_template('privacidad.html')
+
 @app.route('/dashboard')
 def dashboard():
     if 'usuario_web' not in session and 'user_id' not in session:
