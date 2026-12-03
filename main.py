@@ -1324,8 +1324,8 @@ def procesar_webhook_asincrono(data):
                         log(f"Error actualizando frases de jornada en Supabase: {e}")
 
                     resp_doc = (
-                        '¡Perfecto! es un buen momento para empezar el día, "Stein tu Asistente Virtual" *activado*.\n'
-                        f"*{frase_pro}*\n"
+                        '¡Perfecto! es un buen momento para empezar el día, "Stein tu Asistente Virtual" *activado*.\n\n'
+                        f"*{frase_pro}*\n\n"
                         '*El equipo de Stein te desea felices fiestas Decembrinas🎄*'
                     )
                     enviar_mensaje(telefono_cliente, "text", contenido=resp_doc)
@@ -1525,8 +1525,8 @@ def procesar_webhook_asincrono(data):
                         log(f"Error consultando frase_del_dia en Supabase: {e}")
 
                     respuesta_texto = (
-                        f"*¡Perfecto!* Se ha confirmado tu cita de hoy con {doc_nombre}. Dudas o aclaraciones, comunícate aquí: {wa_link}.\n"
-                        f"*{frase_confirmacion}*\n"
+                        f"*¡Perfecto!* Se ha confirmado tu cita de hoy con {doc_nombre}. Dudas o aclaraciones, comunícate aquí: {wa_link}.\n\n"
+                        f"*{frase_confirmacion}*\n\n"
                         f"*¡Que tenga un excelente día!*"
                     )
                     enviar_mensaje(telefono_cliente, "text", contenido=respuesta_texto)
