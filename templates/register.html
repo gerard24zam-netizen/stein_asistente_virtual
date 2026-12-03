@@ -81,8 +81,12 @@
                 <!-- Casilla de Términos y Condiciones (Obligatoria para habilitar el registro) -->
                 <div class="mb-3 form-check">
                     <input type="checkbox" class="form-check-input" id="terminos" name="terminos" required>
-                    <label class="form-check-label small text-secondary" for="terminos">
-                        Acepto los <a href="#" data-bs-toggle="modal" data-bs-target="#modalTerminos" class="text-decoration-none fw-bold">Términos y Condiciones</a> y el Aviso de Privacidad.
+                    <label class="form-check-label small text-muted" for="terminosCheckbox">
+                        He leído y acepto los Términos y la
+                        <a href="{{ url_for('politica_privacidad') }}" target="_blank" rel="noopener noreferrer" class="fw-semibold text-decoration-none">
+                        Política de Privacidad
+                        </a>
+                        de Stein Asistente Virtual Pro.
                     </label>
                 </div>
 
