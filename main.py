@@ -489,31 +489,31 @@ def register():
         telefono = request.form.get('telefono', '').strip()
         email = request.form.get('email', '').strip()
         password = request.form.get('password', '')
-        
-        # Validación de términos y condiciones
+
+        # Validación de términos, condiciones y política de privacidad
         terminos = request.form.get('terminos')
         if not terminos:
-            error = "Debes aceptar los términos y condiciones para continuar."
+            error = "Debes aceptar los términos, condiciones y la Política de Privacidad para continuar."
             return render_template('register.html', error=error)
-        
+
         try:
             existing_id = supabase.table('Doctores').select('*').eq('id', usuario).execute()
             if existing_id.data and len(existing_id.data) > 0:
                 error = "El nombre de usuario ya está en uso. Por favor elige otro."
                 return render_template('register.html', error=error)
-            
+
             existing_email = supabase.table('Doctores').select('*').eq('calendar_id', email).execute()
             if existing_email.data and len(existing_email.data) > 0:
                 error = "Este correo electrónico ya se encuentra registrado en el sistema."
                 return render_template('register.html', error=error)
-            
+
             telefono_limpio = re.sub(r'\D', '', telefono)
             if len(telefono_limpio) == 10:
                 telefono_limpio = '52' + telefono_limpio
             wa_link = f"https://wa.me/{telefono_limpio}"
-            
+
             hashed_password = generate_password_hash(password)
-            
+
             supabase.table('Doctores').insert({
                 'id': usuario,
                 'calendar_id': email,
@@ -522,19 +522,19 @@ def register():
                 'ocupation': ocupacion,
                 'wa_link': wa_link
             }).execute()
-            
+
             # Autenticación automática temporal en sesión y redirección al onboarding de Google Calendar
             session['user_id'] = usuario
             session['calendar_id'] = email
-            
+
             return redirect(url_for('onboarding'))
-            
+
         except Exception as e:
             print(f"Error al registrar usuario: {e}")
             error = "Ocurrió un error interno al procesar el registro."
-            
-    return render_template('register.html', error=error)
 
+    return render_template('register.html', error=error)
+    
 @app.route('/onboarding')
 def onboarding():
     if 'user_id' not in session:
